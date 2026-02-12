@@ -1,0 +1,7 @@
+<h1>Description</h1>
+<p>Just a fun personal project working on my data ingestion skills.</p>
+<h1>Todo List</h1>
+<li>Auto generate json files based on match id</li>
+<li>Pipe data into database</li>
+<li>Set up data warehouse</li>
+<li>set up health / ping endpoint</li>

@@ -21,10 +21,17 @@ def get_match_ids():
     headers = {"X-Riot-Token": API_KEY}
     response = requests.get(url, headers=headers)
     data = response.json()
-    with open("match_ids.json", 'w') as f:
-        json.dump(data, f, indent=3)
-    print("success")
+    # try:
+    #     with open("match_ids.json", 'a') as f:
+    #         json.dump(data, f, indent=3)
+    # except OSError as error: 
+    #     print(f"{error}.. creating new file")
+    #     with open("match_ids.json", 'w') as f:
+    #         json.dump(data, f, indent=3)
     return data 
+
+# def append_match_ids():
+
 
 
 
@@ -41,5 +48,4 @@ def write_match_data():
         print(f"{match} written")
     
     print("success")
-    
-write_match_data()
+

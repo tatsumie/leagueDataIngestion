@@ -5,7 +5,7 @@ import json
 from rich.progress import Progress 
 load_dotenv()
 API_KEY = os.getenv("RIOT_API_KEY")
-
+# https://developer.riotgames.com/apis
 progress = Progress()
 progress.start() 
 def get_puuid():
@@ -26,6 +26,20 @@ def get_match_ids():
     print("success")
     return data 
 
-    
+
+
 def write_match_data():
-    url = "https://americas.api.riotgames.com/lol/match/v5/matches/"
+    match_ids = get_match_ids() 
+    headers = {"X-Riot-Token": API_KEY}
+    for match in match_ids:
+        url = f"https://americas.api.riotgames.com/lol/match/v5/matches/{match}"
+        headers = {"X-Riot-Token": API_KEY}
+        response = requests.get(url, headers=headers)
+        data = response.json() 
+        with open(f"match_data/{match}.json", 'w') as f:
+            json.dump(data, f,indent=3)
+        print(f"{match} written")
+    
+    print("success")
+    
+write_match_data()

@@ -1,2 +1,3 @@
 .env
-/match_ids.json
+match_data/
+match_ids.json 
